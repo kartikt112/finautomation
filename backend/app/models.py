@@ -24,6 +24,13 @@ class JobStatus(str, enum.Enum):
     retrying = "retrying"
 
 
+class JobType(str, enum.Enum):
+    warmup = "warmup"          # CookieRobot + browse on a fresh profile
+    review = "review"          # post the actual review on the target URL
+    keep_alive = "keep_alive"  # browse to keep account active (day +1, +3, +5)
+    cleanup = "cleanup"        # export cookies + delete the profile
+
+
 class Client(Base):
     __tablename__ = "clients"
 
@@ -66,6 +73,8 @@ class Job(Base):
     retry_count: Mapped[int] = mapped_column(Integer, default=0)
     entry_data: Mapped[dict] = mapped_column(JSON, nullable=True)
     error_message: Mapped[str] = mapped_column(Text, nullable=True)
+    profile_id: Mapped[str] = mapped_column(String(255), nullable=True)
+    job_type: Mapped[JobType] = mapped_column(SAEnum(JobType), default=JobType.review, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
     campaign: Mapped["Campaign"] = relationship(back_populates="jobs")

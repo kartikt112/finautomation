@@ -26,10 +26,15 @@ celery_app.conf.beat_schedule = {
     },
     "dispatch-pending-jobs": {
         "task": "app.tasks.scheduler.dispatch_pending_jobs_task",
-        "schedule": crontab(minute="*/5"),  # Every 5 minutes
+        "schedule": crontab(minute="*/5"),  # every 5 min
+    },
+    "maintain-profile-pool": {
+        "task": "app.tasks.pool_maintenance.maintain_pool",
+        "schedule": crontab(minute="*/15"),  # every 15 min
     },
 }
 
 # Explicit imports so tasks are registered when worker starts
 import app.tasks.scheduler  # noqa: F401, E402
 import app.tasks.worker  # noqa: F401, E402
+import app.tasks.pool_maintenance  # noqa: F401, E402

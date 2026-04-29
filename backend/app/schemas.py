@@ -2,7 +2,7 @@ from pydantic import BaseModel, HttpUrl
 from datetime import datetime, date
 from uuid import UUID
 from typing import Optional
-from app.models import CampaignStatus, JobStatus
+from app.models import CampaignStatus, JobStatus, JobType
 
 
 # --- Client ---
@@ -64,6 +64,8 @@ class JobResponse(BaseModel):
     retry_count: int
     entry_data: Optional[dict]
     error_message: Optional[str]
+    profile_id: Optional[str] = None
+    job_type: JobType = JobType.review
     created_at: datetime
 
     class Config:

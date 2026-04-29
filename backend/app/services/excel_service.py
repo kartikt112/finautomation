@@ -52,16 +52,23 @@ def _process_rows(headers: list[str], rows: list) -> list[dict]:
     # Build clean header names
     clean_headers = []
     for h in headers:
-        if h in ("email", "username", "user", "login"):
+        hn = h.strip().lower()
+        if hn in ("email", "username", "user", "login"):
             clean_headers.append("username")
-        elif h == "2fa token":
+        elif hn in ("2fa token", "2fa_token", "totp", "totp secret", "2fa"):
             clean_headers.append("2fa_token")
-        elif h == "link 2fa":
+        elif hn in ("view inbox online", "view_inbox", "webhook", "webhook url", "webhook_url", "inbox url"):
+            clean_headers.append("webhook_url")
+        elif hn in ("link 2fa",):
             clean_headers.append("link_2fa")
-        elif h == "view inbox online":
-            clean_headers.append("view_inbox")
+        elif hn in ("review", "review text", "review_text", "comment"):
+            clean_headers.append("review_text")
+        elif hn in ("rating", "stars", "score"):
+            clean_headers.append("rating")
+        elif hn in ("warmup sites", "warmup_sites", "warm up sites"):
+            clean_headers.append("warmup_sites")
         else:
-            clean_headers.append(h.replace(" ", "_"))
+            clean_headers.append(hn.replace(" ", "_"))
 
     data = []
     for row in rows:

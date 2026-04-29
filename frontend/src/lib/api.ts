@@ -70,6 +70,8 @@ export const uploadCampaign = async (formData: FormData) => {
 };
 
 // --- Jobs ---
+export type JobType = "warmup" | "review" | "keep_alive" | "cleanup";
+
 export interface Job {
   id: string;
   campaign_id: string;
@@ -80,6 +82,8 @@ export interface Job {
   retry_count: number;
   entry_data: Record<string, string> | null;
   error_message: string | null;
+  profile_id: string | null;
+  job_type: JobType;
   created_at: string;
 }
 
